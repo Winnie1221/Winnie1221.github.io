@@ -58,6 +58,7 @@ nav{
   grid-template-columns:1fr 1fr;
   gap:60px;
   position:relative;
+  overflow-x:clip;
   border-bottom:1px solid var(--line);
 }
 .hero::before{
@@ -242,6 +243,7 @@ section{padding:120px 42px;position:relative;border-bottom:1px solid var(--line)
 }
 .exp-company b{color:var(--accent-soft);font-weight:500}
 .exp-desc{font-size:14.5px;color:var(--ink-dim);line-height:1.65;max-width:640px;font-weight:300}
+.exp-desc + .exp-desc{margin-top:12px}
 .exp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .chip{
   font-family:'JetBrains Mono',monospace;
@@ -285,7 +287,7 @@ section{padding:120px 42px;position:relative;border-bottom:1px solid var(--line)
 }
 
 /* ===== Projects ===== */
-.projects{padding-left:240px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.projects{margin-left:240px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
 .proj{
   background:var(--bg);padding:44px 40px;
   position:relative;overflow:hidden;
@@ -370,7 +372,7 @@ section{padding:120px 42px;position:relative;border-bottom:1px solid var(--line)
 .edu-note b{color:var(--accent-soft);font-weight:500}
 
 /* ===== Services ===== */
-.services-grid{padding-left:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.services-grid{margin-left:240px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
 .svc{
   background:var(--bg);padding:28px 22px;
   transition:background .3s;
@@ -399,7 +401,7 @@ footer{
 .footer-hero a{border-bottom:2px solid var(--accent);transition:color .3s}
 .footer-hero a:hover{color:var(--accent)}
 .footer-grid{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:40px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:40px;
   padding-top:40px;border-top:1px solid var(--line);
 }
 .footer-grid h5{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:14px}
@@ -420,6 +422,7 @@ footer{
   .hero{grid-template-columns:1fr;padding:120px 28px 60px}
   .hero-right{align-items:flex-start}
   .about,.timeline,.pubs,.projects,.skills,.edu,.services-grid{padding-left:0}
+  .projects,.services-grid{margin-left:0}
   .section-header{grid-template-columns:1fr;gap:20px;margin-bottom:50px}
   .about,.edu{grid-template-columns:1fr;gap:40px}
   .projects{grid-template-columns:1fr}
@@ -501,7 +504,7 @@ footer{
   <div class="about">
     <div class="about-main">
       <p>I am a machine learning engineer and graduate researcher at NYU, where I study large language models, reinforcement learning from human feedback, and multimodal reasoning. My work has been published at <em>ACL</em> and <em>EMNLP</em>, and recognized with the <em>AAAI Workshop Best Poster Award</em>.</p>
-      <p>Before academia I spent three summers deploying production ML systems inside top-tier Chinese investment banks — building RAG pipelines over analyst reports, multi-modal alpha signals from financial text, and learning-to-rank systems serving live trading decisions.</p>
+      <p>Alongside my research, I have deployed production ML systems in industry — most recently at Alibaba, fine-tuning LLMs for consumer intent classification across 2M+ daily logistics conversations, and earlier inside top-tier Chinese financial institutions, building RAG pipelines over analyst reports, multi-modal alpha signals from financial text, and learning-to-rank systems serving live trading decisions.</p>
       <p>I care about systems that <em>actually work</em> at the boundary of research and production: low-latency, auditable, aligned.</p>
     </div>
     <div class="about-side">
@@ -516,12 +519,12 @@ footer{
           <div class="stat-l">Top venue<br/>PC service</div>
         </div>
         <div class="stat">
-          <div class="stat-n">3</div>
+          <div class="stat-n">4</div>
           <div class="stat-l">Industry ML<br/>deployments</div>
         </div>
         <div class="stat">
           <div class="stat-n">$250B+</div>
-          <div class="stat-l">AUM across<br/>employers</div>
+          <div class="stat-l">AUM across<br/>finance employers</div>
         </div>
       </div>
     </div>
@@ -535,6 +538,19 @@ footer{
     <h2 class="section-title">Shipping ML where <em>milliseconds</em> and <em>millions</em> meet.</h2>
   </div>
   <div class="timeline">
+
+    <div class="exp">
+      <div class="exp-date">Jun — Sep 2026</div>
+      <div class="exp-body">
+        <div class="exp-title">Machine Learning Engineer <em>intern</em></div>
+        <div class="exp-company"><b>Alibaba Group</b> · Hangzhou</div>
+        <p class="exp-desc">Fine-tuned Qwen3-8B (SFT + DPO) for consumer intent classification on 2M+ daily logistics conversations, lifting accuracy from a 71.5% zero-shot baseline to 93% (LLM-as-judge, +21.5pp). Built the 6,000-sample training set and 535-sample evaluation set via dual-LLM annotation (Qwen3-max + DeepSeek-v4-flash) over a stratified 47-category intent distribution with full human verification, and ran systematic ablations on model scale, LoRA rank, and input format.</p>
+        <p class="exp-desc">Built a bad-case (BC) continuous optimization pipeline: daily stratified sampling (500 sessions/day — 60% random, 20% long-tail, 20% multi-intent), dual-model blind annotation with majority-vote arbitration (38.41% disagreement rate), and automated attribution into model error, input ambiguity, or definition ambiguity. The bad-case pool feeds back into training data and prompt optimization, driving ongoing iteration of the production system.</p>
+        <p class="exp-desc">Designed Shipping Cost Sensitivity and Timeliness Tolerance scoring systems for logistics strategy optimization across millions of users — replacing entropy weighting with AHP to prioritize business-important low-frequency signals over high-discriminability features (Bayesian smoothing → city-normalized lift → percentile ranking → AHP weighting). Deployed on MaxCompute/ODPS, with a real-time behavior pipeline via Flink → MetaQ for downstream risk alerting.</p>
+        <div class="exp-chips"><span class="chip">SFT · DPO</span><span class="chip">LLM FINE-TUNING</span><span class="chip">LLM-AS-JUDGE</span><span class="chip">DATA-CENTRIC AI</span><span class="chip">FLINK</span></div>
+      </div>
+      <div class="exp-arrow">→</div>
+    </div>
 
     <div class="exp">
       <div class="exp-date">Jun — Aug 2024</div>
@@ -708,6 +724,7 @@ footer{
       <h4>MLOps &amp; Cloud</h4>
       <div class="skill-list">
         <div>Docker · MLflow</div>
+        <div>Flink <span>— streaming</span></div>
         <div>AWS <span>— EC2 · S3</span></div>
         <div>PyTorch DDP</div>
         <div>GPU optimization</div>
@@ -759,8 +776,8 @@ footer{
     <div class="svc"><div class="svc-v"><em>EACL</em></div><div class="svc-y">2026</div></div>
     <div class="svc"><div class="svc-v"><em>ICASSP</em></div><div class="svc-y">2025 · 2026</div></div>
     <div class="svc"><div class="svc-v"><em>ICME</em></div><div class="svc-y">2025 · 2026</div></div>
-    <div class="svc"><div class="svc-v">Google Scholar</div><div class="svc-y">Profile</div></div>
-    <div class="svc"><div class="svc-v">LinkedIn</div><div class="svc-y">Profile</div></div>
+    <a class="svc" href="https://scholar.google.com/citations?hl=en&amp;user=PK9zcakAAAAJ" target="_blank" rel="noopener"><div class="svc-v">Google Scholar</div><div class="svc-y">Profile</div></a>
+    <a class="svc" href="https://www.linkedin.com/in/tingxuan-wu-4a641b221/" target="_blank" rel="noopener"><div class="svc-v">LinkedIn</div><div class="svc-y">Profile</div></a>
   </div>
 </section>
 
@@ -774,19 +791,14 @@ footer{
     </div>
     <div>
       <h5>Profiles</h5>
-      <a href="#">Google Scholar</a>
-      <a href="#">LinkedIn</a>
-      <a href="#">GitHub</a>
+      <a href="https://scholar.google.com/citations?hl=en&amp;user=PK9zcakAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://www.linkedin.com/in/tingxuan-wu-4a641b221/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/winnie1221" target="_blank" rel="noopener">GitHub</a>
     </div>
     <div>
       <h5>Location</h5>
       <p>New York, NY</p>
       <p>United States</p>
-    </div>
-    <div>
-      <h5>Elsewhere</h5>
-      <a href="#">CV (PDF)</a>
-      <a href="#">Twitter / X</a>
     </div>
   </div>
   <div class="footer-bottom">
